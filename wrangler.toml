@@ -2,8 +2,11 @@ name = "saigonmatch"
 main = "worker.js"
 compatibility_date = "2024-01-01"
 
-# Worker sẽ chạy trên subdomain: saigonmatch.saigonmatch.workers.dev
-# Hoặc có thể cấu hình custom domain sau
+# Nhúng file .html / .css / .txt vào worker dưới dạng chuỗi.
+rules = [
+  { type = "Text", globs = ["**/*.html", "**/*.css", "**/*.txt"], fallthrough = true }
+]
 
+# Worker chạy tại: https://saigonmatch.saigonmatch.workers.dev
 [env.production]
 name = "saigonmatch"
